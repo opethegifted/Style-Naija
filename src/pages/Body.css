@@ -1,0 +1,529 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Volkhov:wght@700&display=swap');
+
+.body-wrapper {
+  background-color: #ffffff;
+  font-family: "Inter", sans-serif;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* Common section spacing */
+section {
+  padding: 4rem 1rem;
+}
+
+.section-svg {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+
+section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e63946; /* red like in mockup */
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Services Section */
+.services-svg {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Steps Section */
+.steps {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.steps-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.step-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.step-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Crafted Section */
+.crafted {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+/* Title */
+.crafted-title {
+  width: 533px;
+  height: 60px;
+  margin: 0 auto 2rem auto;
+  font-family: "Volkhov", serif;
+  font-weight: 700;
+  font-size: 46.61px;
+  line-height: 100%;
+  background: #ffffff;
+  color: #FF725E;
+;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Horizontal scroll frame */
+.crafted-frame {
+  display: flex;
+  gap: 40px;
+  width: 1206px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.crafted-frame::-webkit-scrollbar {
+  display: none; /* hide scrollbar */
+}
+
+/* Individual crafted cards */
+.crafted-card {
+  width: 364px;
+  height: 437px;
+  border-radius: 20px;
+  flex: 0 0 auto; /* keeps horizontal scrolling */
+  background: #ffffff;
+  box-shadow:
+    9px 6px 6px 0px #00000003,
+    18px 12px 12px 0px #00000003,
+    31px 23px 0px 0px #00000003,
+    49px 28px 29px 0px #00000005,
+    4px 3px 3px 0px #00000002,
+    0.99px 0.99px 1.55px 0px #00000001;
+  scroll-snap-align: start;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card image */
+.crafted-img {
+  width: 100%;
+  height: 348px;
+  object-fit: cover;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+/* Text box under image */
+.crafted-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 10px 10px 21px;
+  width: 100%;
+  height: auto;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.crafted-text h3 {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.crafted-text p {
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+
+
+
+/* Testimonials Section */
+/* Section */
+/* fonts (ensure these load on the page) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Volkhov:wght@700&display=swap');
+
+.testimonials {
+  width: 100%;
+  max-width: 1206px;
+  margin: 80px auto;
+  padding: 0 16px; /* spacing on sides */
+}
+
+.testimonials-scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+}
+
+/* Title */
+.testimonials-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+
+/* horizontal scroll container (matches the 1206px width) */
+.testimonials-container {
+  width: 100%;
+  height: calc(100% - 60px); /* leave room for the title area */
+  display: flex;
+  gap: 40px;                /* spec gap */
+  align-items: flex-start;
+  overflow-x: auto;        /* allow horizontal scrolling for more cards */
+  overflow-y: visible;     /* let avatars overflow vertically */
+  scroll-snap-type: x mandatory;
+  padding: 0 0 10px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* hide scrollbar (optional) */
+.testimonials-container::-webkit-scrollbar { display: none; }
+
+/* card */
+.testimonial-card {
+  position: relative;
+  flex: 0 0 320px; /* card width */
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 24px 24px 24px; /* leaves room for avatar */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  scroll-snap-align: start;
+}
+
+/* circular avatar, overlapping top-left edge (half outside / half inside) */
+.testimonial-img {
+  position: absolute;
+  top: -32px;   /* overlaps top edge */
+  left: 24px;   /* keeps avatar fully visible */
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff; /* nice overlap effect */
+}
+
+/* testimonial text block EXACT position & size from your spec */
+.testimonial-text {
+  margin-top: 24px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+
+/* name positioned exactly per spec; orange background with white text */
+.testimonial-name {
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* location positioned exactly per spec */
+.testimonial-location {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* small-screen fallback: keep it usable on mobile while preserving spec */
+@media (max-width: 1280px) {
+  .testimonials { width: 100%; max-width: 1206px; height: auto; }
+  .testimonials-container { gap: 24px; }
+  .testimonial-card { width: 85%; max-width: 475.11px; height: auto; }
+  /* switch to flow-based positions on small screens so text wraps */
+  .testimonial-text, .testimonial-name, .testimonial-location {
+    position: static;
+    width: auto;
+    height: auto;
+    line-height: normal;
+    margin-left: calc(64.1px / 2 + 16px); /* avoid image overlap */
+    padding: 12px 16px;
+  }
+  .testimonial-img { top: 12px; left: 12px; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .testimonials-scroll {
+    gap: 16px;
+  }
+
+  .testimonial-card {
+    flex: 0 0 260px; /* smaller card for mobile */
+    padding: 48px 16px 16px 16px;
+  }
+
+  .testimonial-img {
+    top: -28px;
+    left: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .testimonials-title {
+    font-size: 1.5rem;
+  }
+}
+
+.section-svg {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.desired-styles-section {
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Help Section */
+/* Section container */
+/* Help Section */
+.help-section {
+  background: #ffffff;
+  color: #000;
+  padding: 60px 10%;
+}
+
+.help-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* text left, image right */
+  gap: 50px;
+  flex-wrap: nowrap; /* ✅ stop image from dropping */
+}
+
+/* Left Column (Text) */
+.help-text {
+  flex: 0 0 671px; /* lock text width to Figma spec */
+  text-align: left;
+}
+
+/* Heading */
+.help-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #000000;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.help-description {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #000000;
+  margin-bottom: 30px;
+  text-align: left;
+  white-space: pre-line; /* lets you control line breaks */
+}
+
+/* Button */
+.help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 244px;
+  height: 67px;
+  padding: 20px 30px;
+
+  background: #fff;
+  border: 1px solid #2A65BA;
+  border-radius: 10px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #2A65BA;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.help-button:hover {
+  background: #2A65BA;
+  color: #fff;
+}
+
+/* Image */
+.help-image {
+  flex-shrink: 0;   /* don’t let image shrink */
+  margin-left: auto; /* push it right */
+}
+
+.help-image img {
+  display: block;
+  max-width: 420px; /* or whatever size matches mockup */
+  width: 100%;
+  height: auto;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .help-content {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .help-text {
+    width: 100%;
+  }
+
+  .help-button {
+    width: 100%;
+  }
+
+  .help-image {
+    margin-left: 0; /* center image on small screens */
+    margin-top: 20px;
+  }
+}
+
+
+/* SECTION: keeps same horizontal padding as other sections */
+/* SECTION wrapper */
+.subscribe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0; /* spacing above & below */
+}
+
+/* Main container with background rectangle */
+.subscribe-container {
+  position: relative;
+  width: 1118.24px;  /* Figma spec */
+  height: 388.99px;  /* Figma spec */
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Purple rectangle background */
+.subscribe-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #A286FF;
+  opacity: 0.2; /* 20% */
+  border-radius: 63.5px 9.84px 63.5px 9.84px; /* curved edges as in Figma */
+  z-index: 0;
+}
+
+.subscribe-content {
+  position: relative;
+  z-index: 1;
+  max-width: 475px; /* Figma text width */
+}
+
+/* Title text */
+.subscribe-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 18.24px;
+  line-height: 26.58px;
+  color: #000000;
+  margin-bottom: 30px;
+}
+
+/* Form layout */
+.subscribe-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* spacing from Figma */
+}
+
+/* Input wrapper for icon */
+.input-wrapper {
+  position: relative;
+  width: 270.2px;
+  height: 33.47px;
+}
+
+/* Mail icon inside input */
+.email-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* Email input */
+.subscribe-input {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 0.49px solid #ffffff;
+  border-radius: 4.92px;
+  padding-left: 35px; /* space for icon */
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #000000; /* ✅ black text so it shows */
+  outline: none;
+}
+
+/* Button */
+.subscribe-button {
+  width: 160px;
+  height: 33px;
+  background: #ff8e6c;
+  border: none;
+  border-radius: 4.92px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14.37px;
+  color: #000000;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.subscribe-button:hover {
+  opacity: 0.85;
+}
