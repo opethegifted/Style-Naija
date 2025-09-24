@@ -1,0 +1,54 @@
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+/* Textbox */
+.spec-textbox {
+  display: flex;
+  align-items: center;
+  border: 2px solid black;
+  border-radius: 30px;
+  padding: 10px 15px;
+  width: 60%;
+}
+
+.txt-plus {
+  font-size: 20px;
+  background: none;
+  border: none;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.txt-input-wrap {
+  flex: 1;
+}
+
+.txt-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.txt-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.txt-icon img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}

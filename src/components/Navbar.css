@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 .navbar {
   position: fixed;
@@ -10,7 +10,7 @@
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   z-index: 1000;
   display: flex;
-  align-items: center;
+  flex-direction: column;
 }
 
 .navbar-container {
@@ -21,6 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 114px;
 }
 
 .nav-left {
@@ -52,15 +53,17 @@
 .nav-link {
   font-family: "Poppins", sans-serif;
   font-weight: 400;
-  font-size: clamp(12px, 1vw, 14.37px); /* scales down but stays readable */
+  font-size: clamp(12px, 1vw, 14.37px);
   color: #FFFFFF;
   text-decoration: none;
-  flex-shrink: 1; /* allows shrinking */
-  white-space: nowrap; /* stays in one line */
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
-.nav-link:hover {
-  text-decoration: underline;
+.nav-link:hover,
+.nav-link.active {
+  font-weight: 600;
+  border-bottom: 2px solid #fff;
 }
 
 /* Right section */
@@ -70,16 +73,23 @@
   gap: 20px;
 }
 
-/* Login button - no border */
+/* Login button */
 .nav-login {
   background: transparent;
   color: #FFFFFF;
   font-family: "Poppins", sans-serif;
   font-size: 14.37px;
-  border: none;
+  border: 1px solid #fff;
   border-radius: 4px;
   padding: 6px 14px;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-login:hover,
+.nav-login.active {
+  background: #fff;
+  color: #000;
 }
 
 /* Sign Up button */
@@ -92,26 +102,82 @@
   border-radius: 7px;
   padding: 6px 14px;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-signup:hover,
+.nav-signup.active {
+  background: #000;
+  color: #fff;
 }
 
 /* Language selector */
 .nav-language {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-family: "Poppins", sans-serif;
   font-size: 14.37px;
   color: #FFFFFF;
   cursor: pointer;
+  user-select: none;
 }
 
-/* Thin black dropdown arrow */
-.nav-language .arrow {
+.arrow {
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-left: 1px solid black;
-  border-bottom: 1px solid black;
-  transform: rotate(-45deg);
-  margin-top: 2px;
+  font-size: 12px;
+  color: black;
+  transition: transform 0.3s ease;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Full-width language bar */
+.language-bar {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #ddd;
+  padding: 20px 0;
+  text-align: center;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.language-bar h4 {
+  color: #ff6b5b;
+  font-size: 16px;
+  margin-bottom: 16px;
+  font-weight: normal;
+}
+
+/* Options inline across screen */
+.options-list {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.option {
+  font-size: 14px;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option input {
+  accent-color: black;
+}
+
+/* Slide down animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

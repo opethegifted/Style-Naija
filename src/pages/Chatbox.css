@@ -1,0 +1,2296 @@
+/* ChatBox.css — FINAL CLEAN VERSION
+   Implements: closed-rail nav + bottom textbox + aligned chat area
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --left-panel-width-closed: 82px;
+  --left-panel-width-open: 280px;
+
+  --panel-header-h: 56px;
+  --closed-nav-gap: 27px;
+  --closed-nav-container-height: 144px;
+
+  --textbox-width: 740px;
+  --textbox-height: 85px;
+  --textbox-radius: 84px;
+  --textbox-bottom: 32px;
+  --textbox-shift: 40px;
+
+  --icon-color: #111;
+}
+
+/* Base + layout */
+* { box-sizing: border-box; }
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: var(--icon-color);
+}
+.chatbox-page {
+  position: relative;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Left panel - base */
+.left-panel {
+  position: fixed;
+  top: 114px; /* sits exactly under navbar */
+  left: 0;
+  width: var(--left-panel-width-closed);
+  height: calc(100vh - 114px);
+  background: #fff;
+  color: var(--icon-color);
+  transition: width 0.3s ease;
+  overflow: hidden;
+  z-index: 900;
+}
+.left-panel.open {
+  width: var(--left-panel-width-open);
+}
+
+/* Panel header */
+.panel-header {
+  height: var(--panel-header-h);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+/* hide header-close when collapsed (we use nav-toggle in closed state) */
+.left-panel.closed .panel-header .panel-close-btn {
+  display: none;
+}
+.panel-close-btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px;
+  color: var(--icon-color);
+}
+.panel-close-btn img { width: 16px; height: 16px; display: block; }
+.panel-title { font-weight: 600; color: var(--icon-color); }
+
+/* Panel content */
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  flex: 1;
+  position: relative;
+}
+
+/* Panel nav (open) */
+.panel-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  align-items: flex-start;
+}
+.panel-nav-item {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--icon-color);
+}
+.panel-nav-item:hover { background: rgba(0,0,0,0.02); }
+
+/* icon-wrap ensures consistent sizing for all icons */
+.icon-wrap {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none;
+}
+.panel-nav-item img,
+.panel-nav-item svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  object-fit: contain;
+}
+.nav-label { font-size: 14px; color: var(--icon-color); }
+
+/* NAV TOGGLE variant (first item in nav) */
+.panel-nav-item.nav-toggle {
+  /* when open it behaves like a normal nav item; when closed it becomes an icon */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Closed sidebar (rail mode) */
+.left-panel.closed .panel-nav {
+  position: absolute;
+  top: 150px;
+  left: 24px;
+  width: 34px;
+  height: var(--closed-nav-container-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--closed-nav-gap);
+  align-items: center;
+  justify-content: flex-start;
+}
+.left-panel.closed .nav-label,
+.left-panel.closed .panel-recent-wrapper,
+.left-panel.closed .panel-footer {
+  display: none;
+}
+.left-panel.closed .panel-nav-item {
+  all: unset;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+/* Uniform sizing for icons in closed state */
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  object-fit: contain;
+}
+/* Special fix for hamburger spans (if you use bars instead of an svg) */
+.left-panel.closed .panel-nav-item .hamb {
+  display: block;
+  width: 22px;     /* make bars visible */
+  height: 2px;
+  background: #111;
+  margin: 3px 0;
+  border-radius: 2px;
+}
+
+/* Recent list */
+.panel-recent-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.panel-recent-title {
+  font-size: 14px;
+  margin: 0 0 8px 0;
+  color: var(--icon-color);
+  font-weight: 600;
+}
+.panel-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.recent-item {
+  padding: 8px 6px;
+  color: #666;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.recent-item:hover { background: rgba(0,0,0,0.03); color: #111; }
+
+/* Footer */
+.panel-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ff5a5a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* Main area beside sidebar
+   NOTE: update class to .main-area to match JSX
+*/
+.main-area {
+  margin-left: var(--left-panel-width-closed);
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+  height: calc(100vh - 114px);
+  overflow-y: auto;
+  background: #fdfdfd;
+  color: #111;
+}
+.left-panel.open ~ .main-area {
+  margin-left: var(--left-panel-width-open);
+}
+
+/* Floating T button */
+.t-button {
+  position: fixed;
+  left: 16px;
+  bottom: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FF725E;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: none;
+  z-index: 220;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+/* Textbox */
+.spec-textbox {
+  position: fixed;
+  bottom: var(--textbox-bottom);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--textbox-shift)));
+  width: var(--textbox-width);
+  height: var(--textbox-height);
+  background: #fff;
+  border-radius: var(--textbox-radius);
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  z-index: 250;
+}
+.txt-plus {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.txt-input-wrap {
+  flex: 1;
+  height: calc(var(--textbox-height) - 20px);
+  display: flex;
+  align-items: center;
+}
+.txt-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  color: #111;
+  padding-left: 6px;
+  background: #fff;
+  font-weight: 400;
+}
+.txt-input::placeholder {
+  color: #111;
+  font-weight: 700;
+  font-size: 16px;
+}
+.txt-actions {
+  width: 84px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.txt-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.txt-icon img { width: 20px; height: 20px; display: block; }
+
+/* Accessibility focus */
+.panel-close-btn:focus,
+.panel-nav-item:focus,
+.t-button:focus {
+  outline: 3px solid rgba(0,123,255,0.18);
+  outline-offset: 2px;
+}
+
+/* Prevent text selection */
+.panel-nav-item, .t-button, .txt-plus, .txt-icon {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- Force consistent SVG/image sizing inside the sidebar --- */
+/* Put these at the end of ChatBox.css to override other rules */
+
+.left-panel img,
+.left-panel svg {
+  /* absolute maximum size for any img/svg in the panel */
+  max-width: 34px !important;
+  max-height: 34px !important;
+
+  /* ensure they never stretch beyond their box */
+  width: auto !important;
+  height: auto !important;
+
+  /* use contain so viewBox-preserved svgs fit correctly */
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* nav icons specifically (most important) */
+.left-panel .panel-nav-item img,
+.left-panel .panel-nav-item svg {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain !important;
+}
+
+/* header toggle stays small */
+.left-panel .panel-close-btn img {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* if any SVG is displayed as background by other CSS, remove it */
+.left-panel .panel-nav-item,
+.left-panel .panel-nav-item > * {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* defensive: in case any global rule scales svgs via transform */
+.left-panel img, .left-panel svg {
+  transform: none !important;
+  transform-origin: center center !important;
+}
+
+/* ---- Fix: place closed nav directly under header (instead of far down) ---- */
+.left-panel.closed .panel-nav {
+  position: absolute;
+  /* anchor immediately below the header so it lines up like the mockup */
+  top: calc(var(--panel-header-h) + 8px); /* header height + 8px padding */
+  left: 24px;
+  width: 34px;
+  /* keep container height similar to earlier spec but allow visual centering */
+  height: var(--closed-nav-container-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--closed-nav-gap);
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  z-index: 220;
+}
+
+/* small nudge helpers — use only one if needed */
+.left-panel.closed .panel-nav.nudge-up { top: calc(var(--panel-header-h) + 4px); }
+.left-panel.closed .panel-nav.nudge-down { top: calc(var(--panel-header-h) + 14px); }
+
+/* Ensure toggle & icons vertically aligned in closed mode */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+/* Re-affirm SVG sizing */
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* ===== Fix closed-rail anchor: position nav relative to the aside (not panel-content) ===== */
+
+/* 1) Make panel-content non-positioning so absolute children use the aside as the reference.
+   This prevents the nav from being pushed down by the panel-content's own offset. */
+.panel-content {
+  position: static !important;
+}
+
+/* 2) When closed, anchor the nav to the aside (fixed top) right under the header */
+.left-panel.closed .panel-nav {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + 8px) !important; /* header height + small gap */
+  left: 24px !important;
+  width: 34px !important;
+  height: var(--closed-nav-container-height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--closed-nav-gap) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 220 !important;
+}
+
+/* 3) Ensure open-state nav remains static flow (no change to open behavior) */
+.left-panel.open .panel-nav {
+  position: static !important;
+  margin-top: 0;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+}
+
+/* 4) small nudge variable — adjust by +/- pixels if you want micro-alignment */
+:root {
+  --closed-nav-nudge: 0px; /* set to -2px or 2px to tweak */
+}
+.left-panel.closed .panel-nav {
+  top: calc(var(--panel-header-h) + 8px + var(--closed-nav-nudge)) !important;
+}
+
+/* ---------- Small final fixes (paste at end of ChatBox.css) ---------- */
+
+/* 1) Sidebar base color must be the light gray from your mockup */
+.left-panel {
+  background: #F2F0EF !important;
+}
+
+/* 2) Raise the closed nav stack higher (adjust value if you want tiny tweaks) */
+/* This anchors the icon column just above/beside the header visually */
+:root {
+  --closed-nav-top-offset: -12px; /* negative moves stack upward; adjust +/- as needed */
+}
+.left-panel.closed .panel-nav {
+  /* compute top relative to header height, then apply offset */
+  top: calc(var(--panel-header-h) + var(--closed-nav-top-offset)) !important;
+  left: 24px !important;
+}
+
+/* If you'd prefer moving it up a few more pixels, change --closed-nav-top-offset to -16px, -20px etc. */
+
+/* 3) Ensure the floating T sits above the sidebar (visible when closed) */
+.t-button {
+  z-index: 1100 !important; /* above aside which is ~900 */
+  left: 20px !important;    /* match your spec */
+  bottom: 32px !important;
+  width: 41px !important;
+  height: 41px !important;
+  border-radius: 25px !important;
+}
+
+/* 4) Make main title clearly visible (prevent overlays / color issues) */
+.main-area {
+  background: #ffffff !important;
+  color: #111 !important;
+  z-index: 10;
+  position: relative;
+}
+
+/* Ensures the title itself is visible & centered */
+.main-title {
+  color: #111 !important;
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* 5) Defensive: hide any overlay that might be obscuring content (mobile overlay still allowed) */
+.panel-overlay {
+  display: none !important;
+}
+
+/* 6) Reaffirm closed sidebar width & ensure main area shifts correctly */
+.left-panel.closed { width: 82px !important; }
+.left-panel.open ~ .main-area { margin-left: var(--left-panel-width-open) !important; }
+.left-panel.closed ~ .main-area { margin-left: var(--left-panel-width-closed) !important; }
+
+/* ===== Make main title always visible & centered below navbar ===== */
+.main-area {
+  /* ensure main-area sits above low z-index elements and uses full width */
+  position: relative !important;
+  z-index: 50 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+}
+
+/* place title below top navbar (header height) — adjust 40px if you want it higher/lower */
+.main-title {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + 72px) !important; /* header + spacing */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none; /* so clicks pass through to page if needed */
+}
+
+/* Defensive: ensure nothing invisible is layering above the title */
+.panel-overlay,
+.overlay,
+.some-global-overlay-class {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* If the title is still off-screen on tall displays, increase the top spacing slightly:
+   e.g. change +72px to +92px. If it should be closer to the navbar reduce it (e.g. +52px). */
+
+
+/* ---------- Adjust main title vertical position (drop it lower like the mockup) ---------- */
+:root {
+  /* Increase this to push the title lower; decrease to bring it higher.
+     Recommended range: 80px — 220px. Default set to 140px which matches the mockup. */
+  --main-title-top-offset: 140px;
+}
+
+.main-title {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + var(--main-title-top-offset)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  line-height: 1.1 !important;
+}
+
+/* ---------- Move main title lower (replace previous main-title offset block) ---------- */
+:root {
+  /* Raised so the title sits much lower — change this number up/down if you need a tiny tweak */
+  --main-title-top-offset: 260px;
+}
+
+.main-title {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + var(--main-title-top-offset)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  line-height: 1.1 !important;
+}
+
+/* ===== Final adjustments: title lower, plus visible, T raised, sidebar bg ===== */
+
+/* 1) Sidebar background (ensure mockup color) */
+.left-panel {
+  background: #F2F0EF !important;
+}
+
+/* 2) Main title: push much lower so it appears where the mockup shows it */
+:root {
+  --main-title-top-offset: 420px; /* << adjust: larger = title lower, smaller = title higher */
+}
+
+/* force title placement & visibility */
+.main-title {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + var(--main-title-top-offset)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  line-height: 1.1 !important;
+}
+
+/* 3) Make sure the main area itself doesn't hide the title (defensive) */
+.main-area {
+  position: relative !important;
+  z-index: 50 !important;
+  background: #ffffff !important;
+}
+
+/* 4) Make the + button visible & clickable inside the rounded textbox */
+.spec-textbox { overflow: visible !important; } /* ensure children like the + are not clipped */
+.txt-plus {
+  z-index: 260 !important;          /* above the textbox border */
+  color: #111 !important;           /* visible color */
+  font-size: 22px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 5) Raise the floating T (visible when sidebar is closed) */
+:root {
+  --t-top-closed-absolute: calc(var(--panel-header-h) + 12px); /* tweak this to move T up/down */
+  --t-left-closed-absolute: 20px;
+}
+.t-button {
+  position: fixed !important;
+  top: var(--t-top-closed-absolute) !important;   /* places T high like mockup */
+  left: var(--t-left-closed-absolute) !important;
+  width: 41px !important;
+  height: 41px !important;
+  border-radius: 25px !important;
+  z-index: 1100 !important; /* make sure it sits above the left-panel */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 6) If the T should appear *inside* the left-panel (not floating over page),
+   use this small helper — uncomment if preferred:
+.left-panel.closed .t-button { position: absolute; top: calc(var(--panel-header-h) + 12px); left: 20px; z-index: 950; }
+*/
+
+/* 7) Defensive: ensure no overlay or panel element hides the title or plus */
+.panel-overlay,
+.overlay,
+.some-global-overlay-class {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* ---------- Final visual tweaks to match the screenshot ---------- */
+
+/* 1) Sidebar base color */
+.left-panel {
+  background: #F2F0EF !important;
+}
+
+/* 2) Ensure panel-content does not create a positioning context */
+.panel-content {
+  position: static !important;
+}
+
+/* 3) Closed-rail icon stack: anchor just below header and keep it high */
+.left-panel.closed .panel-nav {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + 8px) !important; /* high under header */
+  left: 24px !important;
+  width: 34px !important;
+  height: var(--closed-nav-container-height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--closed-nav-gap) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 940 !important;
+}
+
+/* 4) Uniform icon wrapper + sizing (keeps svgs identical) */
+.icon-wrap,
+.left-panel.closed .panel-nav-item {
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.left-panel .panel-nav-item img,
+.left-panel .panel-nav-item svg {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* 5) Place floating T next to textbox (vertically centered with textbox)
+   Calculation used from your textbox: textbox-bottom: 32px; textbox-height: 85px.
+   bottom = textbox-bottom + (textbox-height / 2) - (t-height / 2)
+   = 32 + 42.5 - 20.5 = 54px */
+.t-button {
+  position: fixed !important;
+  left: 20px !important;
+  bottom: 54px !important;   /* visually lines up with textbox */ 
+  width: 41px !important;
+  height: 41px !important;
+  border-radius: 25px !important;
+  z-index: 1100 !important;   /* above the panel */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FF725E !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12) !important;
+}
+
+/* 6) Make sure textbox plus is visible and not clipped */
+.spec-textbox {
+  overflow: visible !important;
+  background: #fff !important;
+}
+.txt-plus {
+  z-index: 260 !important;
+  color: #111 !important;
+  font-size: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 7) Ensure title is centered in view and not hidden.
+   Use viewport-based placement so it looks like the screenshot. */
+.main-title {
+  position: absolute !important;
+  top: 38vh !important;        /* place roughly mid-page like the mockup */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 8) Defensive: remove overlays that might hide content */
+.panel-overlay,
+.overlay,
+.some-global-overlay-class {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* ---------- Final micro-adjust: lower title + lower T to match mockup ---------- */
+
+:root{
+  /* tweak these numbers if you want micro-adjusts:
+     increase --main-title-top-vh to push title lower, decrease to bring it up.
+     increase --t-bottom-final to push T down, decrease to move it up. */
+  --main-title-top-vh: 55vh;   /* primary control for title vertical position */
+  --t-bottom-final: 32px;      /* primary control for T vertical position */
+}
+
+/* place title lower and keep it centered */
+.main-title{
+  position: absolute !important;
+  top: var(--main-title-top-vh) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  color: #111 !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  line-height: 1.1 !important;
+}
+
+/* put T lower so it visually lines up with the textbox in the mockup */
+.t-button{
+  position: fixed !important;
+  left: 20px !important;
+  bottom: var(--t-bottom-final) !important;
+  width: 41px !important;
+  height: 41px !important;
+  border-radius: 25px !important;
+  z-index: 1100 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* minor safety: ensure textbox plus stays visible */
+.spec-textbox { overflow: visible !important; }
+.txt-plus { z-index: 260 !important; }
+/* --- Lower the floating T (paste at end of ChatBox.css) --- */
+
+/* Primary control: smaller bottom -> T sits lower (closer to page bottom) */
+:root {
+  --t-bottom-final: 16px; /* try 16px first; smaller = lower, larger = higher */
+}
+
+/* Apply immediately */
+.t-button {
+  position: fixed !important;
+  left: 20px !important;
+  bottom: var(--t-bottom-final) !important;
+  width: 41px !important;
+  height: 41px !important;
+  border-radius: 25px !important;
+  z-index: 1100 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Quick presets (uncomment one if you want a different preset):
+   --t-bottom-final: 8px;   // much lower (almost touching bottom)
+   --t-bottom-final: 24px;  // slightly higher than the 16px baseline
+   --t-bottom-final: 40px;  // even higher (if you prefer T more raised)
+*/
+/* ---- Exact T spec from your design (paste at end of ChatBox.css) ---- */
+.t-button {
+  position: fixed !important;
+  top: 666px !important;        /* exact from spec */
+  left: 20px !important;        /* exact from spec */
+  width: 41px !important;       /* exact width */
+  height: 41px !important;      /* exact height */
+  border-radius: 25px !important;
+  background: #FF725E !important;
+  color: #fff !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1100 !important;     /* above the sidebar (sidebar ~900) */
+  opacity: 1 !important;        /* ensure fully visible */
+  transform: none !important;
+}
+
+/* ---------- Typography: exact specs you provided ---------- */
+
+/* Ensure Poppins is used (you already import earlier) */
+.main-title {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 600;             /* SemiBold */
+  font-style: normal;           /* "SemiBold" isn't a CSS value; weight covers it */
+  font-size: 30px;              /* exact */
+  line-height: 100%;            /* equals 30px here */
+  letter-spacing: -0.5px;       /* exact */
+  text-align: center;
+  vertical-align: middle;
+  margin: 0;
+  padding: 0;
+  color: #111;                  /* keep it readable */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text input typography (placeholder + entered text) */
+.txt-input {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 500;             /* Medium */
+  font-style: normal;           /* "Medium" not a CSS style; weight covers it */
+  font-size: 20px;              /* exact */
+  line-height: 100%;            /* equals 20px here */
+  letter-spacing: -0.5px;
+  text-align: center;           /* per spec */
+  vertical-align: middle;
+  color: #111;
+  background: transparent;
+  caret-color: #111;
+  padding: 0;                   /* visual centering handled by parent .txt-input-wrap */
+}
+
+/* Placeholder styling */
+.txt-input::placeholder {
+  color: #111;
+  opacity: 0.6;                 /* keep placeholder slightly muted */
+  font-weight: 500;             /* match Medium */
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* WebKit placeholder vendor prefix */
+.txt-input::-webkit-input-placeholder { 
+  color: #111;
+  opacity: 0.6;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* Firefox placeholder prefix */
+.txt-input::-moz-placeholder {
+  color: #111;
+  opacity: 0.6;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* Small defensive rule: keep the input vertically centered inside the textbox */
+.txt-input-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* If you want the text left-aligned inside the rounded box instead of centered,
+   change `text-align: center` above to `text-align: left` and add padding-left:
+   .txt-input { text-align: left; padding-left: 12px; }  */
+
+
+/* ----- Restore original textbox layout + normal icon appearance ----- */
+
+/* 1) Put the text input back to left-aligned inside the rounded textbox */
+.txt-input-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* left-align the input area */
+  padding-left: 12px;          /* create left padding so text doesn't hug the edge */
+}
+
+/* Input typography: keep the Poppins weight/size you specified but left-aligned */
+.txt-input {
+  text-align: left !important; /* revert from centered */
+  font-weight: 500 !important;  /* Medium as per spec */
+  font-size: 20px !important;
+  line-height: 100% !important;
+  letter-spacing: -0.5px !important;
+  padding-left: 0 !important;   /* padding is handled on the wrapper */
+  color: #111 !important;
+}
+
+/* Keep placeholder left-aligned too */
+.txt-input::placeholder,
+.txt-input::-webkit-input-placeholder,
+.txt-input::-moz-placeholder {
+  text-align: left !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+  letter-spacing: -0.5px !important;
+  color: rgba(17,17,17,0.6) !important;
+}
+
+/* 2) Ensure the + button stays visible but not bolded */
+.txt-plus {
+  z-index: 260 !important;
+  font-weight: 400 !important; /* normal weight */
+  color: #111 !important;
+  background: transparent !important;
+}
+
+/* 3) Make sure the small mic/send icons look normal (not 'bold') */
+/* (they're images; ensure no font-weight inheritance/styling leaks in) */
+.txt-icon, .txt-icon img, .txt-icon svg {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  color: inherit !important;
+  filter: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 4) Defensive: prevent global font-weight rules from affecting these buttons */
+.txt-plus,
+.txt-icon,
+.panel-close-btn,
+.panel-nav-item,
+.t-button {
+  font-weight: 400 !important;
+}
+
+/* 5) If any icon still looks off (SVG internal stroke/weight),
+   neutralize stroke scaling for icons inside .txt-icon */
+.txt-icon svg { stroke-width: 1 !important; }
+
+/* 6) Keep vertical centering of the input area */
+.txt-input-wrap { height: calc(var(--textbox-height) - 20px); }
+
+/* === Fix: input typography & layout for "Type it, say it, slay it" === */
+
+/* Wrapper: left-align content and provide room for the plus button */
+.txt-input-wrap {
+  display: flex;
+  align-items: center;          /* vertical centering */
+  justify-content: flex-start;  /* left align text inside box */
+  padding-left: 14px;           /* distance between left edge and text */
+  height: calc(var(--textbox-height) - 20px); /* keep same vertical centering */
+  box-sizing: border-box;
+}
+
+/* Input text: exact typography you specified, left aligned */
+.txt-input {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 500 !important;      /* Medium */
+  font-size: 20px !important;       /* exact */
+  line-height: 20px !important;     /* 100% of 20px */
+  letter-spacing: -0.5px !important;
+  text-align: left !important;      /* left aligned per your last request */
+  color: #111 !important;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  padding: 0;                        /* padding handled by wrapper */
+  caret-color: #111;
+  box-sizing: border-box;
+}
+
+/* Placeholder style (same typography, slightly muted) */
+.txt-input::placeholder,
+.txt-input::-webkit-input-placeholder,
+.txt-input::-moz-placeholder {
+  color: rgba(17,17,17,0.55) !important;  /* subtle, readable */
+  font-weight: 500 !important;
+  font-size: 20px !important;
+  letter-spacing: -0.5px !important;
+  text-align: left !important;
+  opacity: 1 !important; /* keep consistent across browsers */
+}
+
+/* Plus button: visible, not clipped, normal weight */
+.txt-plus {
+  z-index: 260 !important;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px !important;
+  color: #111 !important;
+  background: transparent !important;
+  border: none !important;
+  margin-right: 8px; /* space between + and input */
+  cursor: pointer;
+}
+
+/* Keep the mic/send icons visually light and sized correctly */
+.txt-actions { display:flex; gap:12px; align-items:center; justify-content:flex-end; }
+.txt-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+.txt-icon img, .txt-icon svg {
+  width: 18px !important;   /* slightly smaller so they don't look bold */
+  height: 18px !important;
+  object-fit: contain;
+  display: block;
+  filter: none !important;
+}
+
+/* Defensive: ensure no font-weight leaks into icons */
+.txt-plus, .txt-icon, .txt-icon img {
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* If the input caret seems vertically off on some browsers, add tiny top padding:
+   .txt-input { padding-top: 1px; }  */
+
+/* Optional: if you want the placeholder to sit a little farther from the plus,
+   increase wrapper padding-left above (e.g. 18px) or reduce .txt-plus margin-right */
+
+/* ---------- Quick fix: remove any non-input text inside the input wrapper ---------- */
+
+/* Hide anything inside the wrapper that is NOT the real input element */
+.txt-input-wrap > *:not(.txt-input) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* If there are accidentally two inputs, keep only the first one visible */
+.txt-input-wrap input { position: relative; z-index: 2; background: transparent; }
+.txt-input-wrap input + input { display: none !important; }
+
+/* Remove any text-shadow or transforms that could be making a ghosted copy visible */
+.txt-input, .txt-input::placeholder {
+  text-shadow: none !important;
+  transform: none !important;
+}
+
+/* Ensure placeholder is a muted single instance */
+.txt-input::placeholder {
+  color: rgba(17,17,17,0.55) !important;
+  opacity: 1 !important;
+}
+
+/* === Shift the visible input text left (places it right after the +) === */
+
+.txt-plus {
+  margin-right: 12px !important;    /* space between + and input */
+  z-index: 260 !important;
+}
+
+.txt-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;  /* left-align contents */
+  padding-left: 12px !important;            /* offset from box edge */
+  padding-right: 12px !important;           /* keep room for right icons */
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+
+/* Input itself: left aligned and takes remaining space */
+.txt-input {
+  width: 100% !important;
+  text-align: left !important;
+  padding: 0 !important;          /* wrapper supplies outer padding */
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: -0.5px !important;
+  background: transparent !important;
+  color: #111 !important;
+  box-sizing: border-box !important;
+}
+
+/* Make sure the input doesn't get overlapped by the right action icons */
+.spec-textbox { display: flex; align-items: center; gap: 12px; }
+.txt-actions { margin-left: 12px; flex: 0 0 auto; }
+
+/* Defensive: keep placeholder left and readable */
+.txt-input::placeholder,
+.txt-input::-webkit-input-placeholder,
+.txt-input::-moz-placeholder {
+  text-align: left !important;
+  color: rgba(17,17,17,0.55) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+}
+
+/* ---- exact spec for the "Type it, say it, slay it" visible text area ---- */
+/* width: 188px; height: 30px; angle: 0deg; opacity: 1; + keep Poppins 20px/500 */
+
+.txt-input-wrap {
+  /* keep the input positioned to the left inside the rounded textbox */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-left: 68px !important;  /* keeps the input clear of the + button (adjust if needed) */
+  padding-right: 14px !important; /* leave room for action icons */
+  box-sizing: border-box !important;
+}
+
+/* enforce the exact visible input dimensions and typography */
+.txt-input {
+  width: 188px !important;       /* exact width from spec */
+  max-width: 188px !important;
+  height: 30px !important;       /* exact height from spec */
+  line-height: 20px !important;  /* keep 100% of the 20px font (vertical centering handled by padding) */
+  font-size: 20px !important;    /* typography you requested earlier */
+  font-weight: 500 !important;
+  letter-spacing: -0.5px !important;
+  font-family: "Poppins", sans-serif !important;
+  text-align: left !important;
+  padding-top: 5px !important;   /* (30 - 20) / 2 = 5px to vertically center the 20px text in 30px box */
+  padding-bottom: 5px !important;
+  padding-left: 0 !important;    /* wrapper controls left offset */
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+
+  /* appearance / transform */
+  opacity: 1 !important;
+  transform: rotate(0deg) !important;
+  -webkit-transform: rotate(0deg) !important;
+  -moz-transform: rotate(0deg) !important;
+}
+
+/* placeholder should match the typography and be readable */
+.txt-input::placeholder,
+.txt-input::-webkit-input-placeholder,
+.txt-input::-moz-placeholder {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.5px !important;
+  color: rgba(17,17,17,0.55) !important;
+  text-align: left !important;
+  opacity: 1 !important;
+}
+
+/* Defensive: hide any accidental extra elements inside the wrap so only this input shows */
+.txt-input-wrap > *:not(.txt-input) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* === Move the visible input closer to the + (snug to the left) === */
+
+/* 1) If you used absolute positioning for the + and actions, keep those rules.
+   Here we only change the input wrapper padding so the text starts nearer the +. */
+.spec-textbox .txt-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  /* <-- reduce this value to move text closer to the +; 48px is snug */
+  padding-left: 48px !important;   /* was 68px previously */
+  padding-right: 14px !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2) Keep the visible input dimension/typography but allow it to sit closer */
+.spec-textbox .txt-input {
+  width: 188px !important;       /* keep the spec width */
+  height: 30px !important;
+  padding-left: 0 !important;    /* wrapper controls left offset */
+  padding-right: 0 !important;
+  padding-top: 5px !important;   /* vertical centering inside 30px */
+  padding-bottom: 5px !important;
+  text-align: left !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.5px !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+/* 3) Slight gap between + and input (if + overlaps, increase margin-right on .txt-plus) */
+.spec-textbox .txt-plus {
+  margin-right: 6px !important; /* small gap when absolute positioning not used */
+}
+
+/* 4) Defensive: ensure actions remain on the right and don't overlap the input */
+.spec-textbox .txt-actions {
+  position: absolute !important;
+  right: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 270 !important;
+}
+
+/* Move the input closer to the + (snug against it) */
+.spec-textbox .txt-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  /* reduced so the visible input starts closer to the plus */
+  padding-left: 40px !important;   /* <- tighter; change to 36px/44px if you want micro tweaks */
+  padding-right: 14px !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+
+/* === Move the visible input much closer to the + (very left) === */
+
+/* nudge the + a little left so it doesn't visually push the text away */
+.spec-textbox .txt-plus {
+  position: absolute !important;
+  left: 12px !important;          /* moved left (was ~18px) */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 38px !important;
+  height: 38px !important;
+  z-index: 270 !important;
+}
+
+/* make the input start very close to the + */
+.spec-textbox .txt-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-left: 28px !important;   /* very small — reduces distance from + to input text */
+  padding-right: 14px !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+}
+
+/* keep input size and typography, but let it sit closer to left */
+.spec-textbox .txt-input {
+  width: 188px !important;
+  height: 30px !important;
+  padding-left: 0 !important;    /* wrapper handles left offset */
+  padding-right: 0 !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  text-align: left !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.5px !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  z-index: 275 !important;       /* keep text visually above the plus if tiny overlap occurs */
+}
+
+/* Move input a little to the right so there's proper spacing from the + */
+.spec-textbox .txt-plus {
+  left: 16px !important;           /* small right nudge of the + (was 12px) */
+}
+
+.spec-textbox .txt-input-wrap {
+  padding-left: 36px !important;   /* increase from 28px -> 36px to create the gap */
+  gap: 8px !important;
+}
+
+/* Move input further right and make text/plus black */
+.spec-textbox .txt-plus {
+  left: 20px !important;            /* nudge plus right */
+  color: #000 !important;           /* black plus */
+  font-size: 22px !important;
+  z-index: 270 !important;
+}
+
+.spec-textbox .txt-input-wrap {
+  padding-left: 48px !important;    /* increases gap between + and input text */
+  padding-right: 14px !important;
+  gap: 8px !important;
+}
+
+.spec-textbox .txt-input {
+  color: #000 !important;           /* black typed text */
+  background: transparent !important;
+  text-align: left !important;
+  width: 188px !important;
+  height: 30px !important;
+  padding-left: 0 !important;       /* wrapper controls overall offset */
+  padding-right: 0 !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.5px !important;
+  box-sizing: border-box !important;
+}
+
+/* placeholder in black but slightly muted */
+.spec-textbox .txt-input::placeholder {
+  color: rgba(0,0,0,0.6) !important;
+  opacity: 1 !important;
+}
+
+/* defensive: keep action icons unchanged and not overlapping */
+.spec-textbox .txt-actions { right: 14px !important; z-index: 270 !important; }
+/* === Force visible text to pure black (#000000) === */
+
+/* Input text + caret */
+.txt-input,
+.spec-textbox .txt-input {
+  color: #000000 !important;
+  caret-color: #000000 !important;
+}
+
+/* Placeholder text (slightly muted but black) */
+.txt-input::placeholder,
+.txt-input::-webkit-input-placeholder,
+.txt-input::-moz-placeholder {
+  color: #000000 !important;
+  opacity: 0.85 !important;
+}
+
+/* Plus sign inside textbox */
+.txt-plus {
+  color: #000000 !important;
+}
+
+/* Main title, nav labels, panel title and recent items */
+.main-title,
+.nav-label,
+.panel-title,
+.panel-recent-title,
+.recent-item,
+.panel-close-btn,
+.panel-nav-item {
+  color: #000000 !important;
+}
+
+/* Defensive: ensure no filter/invert is applied to svg/img icons that would change color */
+.left-panel img,
+.left-panel svg,
+.txt-icon img,
+.txt-icon svg {
+  filter: none !important;
+}
+
+/* === Sidebar (OPEN) styling to match screenshot === */
+
+/* 1) General open state: width, bg, right accent line */
+.left-panel.open {
+  width: 280px !important;               /* match spec */
+  min-width: 280px !important;
+  background: #F2F0EF !important;        /* light panel bg from mockup */
+  box-shadow: none !important;
+  border-right: none !important;
+  position: fixed;
+  z-index: 950 !important;
+}
+
+/* Add a thin blue accent line along the open rail's right edge */
+.left-panel.open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: #00A3FF;                   /* blue accent line as in screenshot */
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 960;
+}
+
+/* 2) Header: show close text and keep icon aligned */
+.left-panel .panel-header {
+  height: var(--panel-header-h);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.left-panel.open .panel-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 8px 6px;
+  color: #000;
+}
+.left-panel.open .panel-close-btn img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.left-panel.open .panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* 3) Panel content/layout when open */
+.left-panel.open .panel-content {
+  position: relative;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--panel-header-h));
+  overflow: hidden;
+}
+
+/* 4) Nav list (open) — icons + labels stacked with spacing */
+.left-panel.open .panel-nav {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 6px 0 18px 0;
+  padding: 8px 4px;
+}
+.left-panel.open .panel-nav-item {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000;
+}
+.left-panel.open .panel-nav-item:hover {
+  background: rgba(0,0,0,0.02);
+}
+.left-panel.open .panel-nav-item .icon-wrap {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.left-panel.open .panel-nav-item img,
+.left-panel.open .panel-nav-item svg {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+/* label typography in open nav */
+.left-panel.open .nav-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+}
+
+/* 5) Recent inputs area styling (muted grey text like screenshot) */
+.left-panel.open .panel-recent-wrapper {
+  margin-top: 8px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.left-panel.open .panel-recent-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 8px;
+}
+.left-panel.open .panel-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.left-panel.open .panel-recent-list .recent-item {
+  color: rgba(0,0,0,0.45);   /* muted grey */
+  font-size: 14px;
+  line-height: 20px;
+  padding: 6px 2px;
+}
+
+/* 6) Footer avatar anchored bottom-left inside open rail */
+.left-panel.open .panel-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.left-panel.open .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FF6F61;
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+/* place footer near bottom (sticky feel) */
+.left-panel.open .panel-footer {
+  position: relative;
+  margin-top: 12px;
+}
+/* push footer to bottom of panel-content */
+.left-panel.open .panel-content {
+  display: flex;
+  flex-direction: column;
+}
+.left-panel.open .panel-recent-wrapper { flex: 1 1 auto; }
+.left-panel.open .panel-footer { flex: 0 0 auto; }
+
+/* 7) Hide floating T when the panel is open */
+.left-panel.open ~ .t-button {
+  display: none !important;
+}
+
+/* 8) Accessibility & small niceties */
+.left-panel.open .panel-nav-item:focus,
+.left-panel.open .panel-close-btn:focus {
+  outline: 3px solid rgba(0,123,255,0.12);
+  outline-offset: 2px;
+}
+
+/* 9) Ensure main area margin shifts to accommodate the open rail */
+.left-panel.open ~ .main-area {
+  margin-left: 280px !important;
+}
+
+/* (optional) small scrollbar style for recent list */
+.left-panel.open .panel-recent-list::-webkit-scrollbar {
+  width: 6px;
+}
+.left-panel.open .panel-recent-list::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.06);
+  border-radius: 6px;
+}
+
+/* Remove the blue accent line on the right edge of the open sidebar */
+.left-panel.open::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Hide the "back" / nav-toggle item when the sidebar is open.
+   Keep it visible in the closed rail so the small icon still appears. */
+.left-panel.open .panel-nav .nav-toggle {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* --- Close the leftover gap after hiding the back-toggle --- */
+
+/* Pull the nav up to sit directly under the header when the panel is open */
+.left-panel.open .panel-nav {
+  position: relative !important;
+  top: 0 !important;
+  margin: 6px 0 8px 0 !important;   /* small breathing; remove if you want zero */
+  padding-top: 0 !important;
+}
+
+/* Remove any placeholder/empty element in the header that may reserve height */
+.left-panel.open .panel-header > div[style] { display: none !important; }
+
+/* Tighten the content padding so nav and recent list move up */
+.left-panel.open .panel-content {
+  padding-top: 8px !important;
+}
+
+/* Reduce the gap before the recent inputs area */
+.left-panel.open .panel-recent-wrapper {
+  margin-top: 6px !important;
+}
+
+/* Defensive: hide any leftover hidden nav-toggle placeholder nodes */
+.left-panel.open .panel-nav > .nav-toggle,
+.left-panel.open .panel-nav > .nav-toggle[style*="display:none"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* If a spacer element exists, collapse it */
+.left-panel.open .panel-nav > .spacer { display:none !important; height:0 !important; }
+
+/* ====== Fix: close top gap, closed-rail icon styling, responsive overlay, and recent text weight ====== */
+
+/* 1) Remove leftover top-gap when sidebar is open: make nav sit flush under header */
+.left-panel.open .panel-header { padding-bottom: 8px !important; }
+.left-panel.open .panel-nav { margin: 0 !important; padding-top: 0 !important; top: 0 !important; }
+.left-panel.open .panel-content { padding-top: 0 !important; }
+
+/* If there is any invisible spacer node hide it (robustness) */
+.left-panel.open .panel-nav > .spacer,
+.left-panel.open .panel-nav > .nav-toggle[style*="display:none"] {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2) Closed-rail icon visual: clean, round clickable icons, centered and same size */
+.left-panel.closed {
+  background: #F2F0EF !important;
+  width: 82px !important;
+}
+.left-panel.closed .panel-nav {
+  left: 24px !important;
+  gap: var(--closed-nav-gap) !important;
+  top: calc(var(--panel-header-h) + 4px) !important; /* slightly higher under header */
+}
+.left-panel.closed .panel-nav-item {
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.left-panel.closed .panel-nav-item .icon-wrap,
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* subtle hover ring for closed icons */
+.left-panel.closed .panel-nav-item:hover {
+  background: rgba(0,0,0,0.03) !important;
+}
+
+/* 3) Prevent sidebar from pushing content on small screens (make it overlay) */
+@media (max-width: 1100px) {
+  /* When narrow, the sidebar should sit over content (not push it) */
+  .left-panel {
+    position: fixed !important;
+    left: 0 !important;
+    top: 114px !important;
+    height: calc(100vh - 114px) !important;
+    width: var(--left-panel-width-open) !important; /* when open it overlays */
+    transform: translateX(0) !important;
+    transition: transform 220ms ease !important;
+    z-index: 1200 !important;
+  }
+
+  /* main area doesn't get margin-left on small screens */
+  .left-panel ~ .main-area { margin-left: 0 !important; }
+
+  /* show overlay when panel is open (you already render .panel-overlay in JSX) */
+  .panel-overlay { display: block !important; background: rgba(0,0,0,0.28) !important; z-index: 1100 !important; }
+
+  /* keep closed-rail compact on small screens as well */
+  .left-panel.closed { width: var(--left-panel-width-closed) !important; }
+}
+
+/* 4) Recent inputs should be muted and normal weight (not bold) */
+.left-panel .panel-recent-list .recent-item {
+  color: rgba(0,0,0,0.45) !important; /* muted */
+  font-weight: 400 !important;        /* normal weight */
+  font-size: 14px !important;
+  line-height: 20px !important;
+  padding: 6px 2px !important;
+}
+
+/* 5) Hide floating T while sidebar is open (defensive) */
+.left-panel.open ~ .t-button { display: none !important; }
+
+/* 6) Small safety: ensure no element reserves space at top of nav when open */
+.left-panel .panel-nav > * { line-height: normal !important; }
+
+/* ---------------- Small-screen overlap fix + bigger closed icons ---------------- */
+
+/* Make closed rail reserve space on small screens and avoid overlapping content.
+   When the rail is CLOSED we give main-area a left margin equal to the closed width
+   so the rail does not sit on top of the content. When the rail is OPEN we overlay
+   the content (panel overlays and .panel-overlay is shown by your JSX). */
+@media (max-width: 1100px) {
+  /* aside stays fixed on the left */
+  .left-panel {
+    position: fixed !important;
+    top: 114px !important;
+    left: 0 !important;
+    height: calc(100vh - 114px) !important;
+    z-index: 1200 !important;
+    transition: transform 220ms ease !important;
+    background: #F2F0EF !important;
+  }
+
+  /* CLOSED: reserve space so the rail doesn't overlap page */
+  .left-panel.closed {
+    width: var(--left-panel-width-closed) !important; /* 82px */
+    transform: translateX(0) !important;
+  }
+  .left-panel.closed ~ .main-area {
+    margin-left: var(--left-panel-width-closed) !important; /* pushes content right */
+  }
+
+  /* OPEN: overlay the page (don't push content when open) */
+  .left-panel.open {
+    width: var(--left-panel-width-open) !important;
+    left: 0 !important;
+    transform: translateX(0) !important;
+    z-index: 1250 !important;
+  }
+  .left-panel.open ~ .main-area {
+    margin-left: 0 !important; /* allow overlay when open */
+  }
+
+  /* the overlay element should be visible when you render it in JSX */
+  .panel-overlay {
+    display: block !important;
+    background: rgba(0,0,0,0.28) !important;
+    z-index: 1240 !important;
+  }
+}
+
+/* ---------------- Make closed-rail icons larger & consistent ---------------- */
+
+/* Increase the closed icon hit area & visual size so they match the "big" look */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 44px !important;   /* larger hit area */
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+}
+
+/* Icon artwork size inside the bigger container */
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 36px !important;   /* larger icon graphic */
+  height: 36px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* subtle hover on closed icons */
+.left-panel.closed .panel-nav-item:hover {
+  background: rgba(0,0,0,0.03) !important;
+}
+
+/* defensive: ensure labels stay hidden in closed mode */
+.left-panel.closed .nav-label { display: none !important; }
+
+/* If you prefer slightly smaller/larger closed icons, change the numbers:
+   - container: 44px -> 40px or 48px
+   - graphic: 36px -> 32px or 40px
+*/
+
+/* === Closed-rail: enlarge icons to match open-state visual weight === */
+
+/* Container (click/hit area) for each closed icon */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 48px !important;   /* larger clickable area */
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* Graphic artwork size inside the container */
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 40px !important;   /* larger icon graphic */
+  height: 40px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Slight hover/focus feedback that remains subtle */
+.left-panel.closed .panel-nav-item:hover,
+.left-panel.closed .panel-nav-item:focus {
+  background: rgba(0,0,0,0.04) !important;
+  outline: none !important;
+}
+
+/* Ensure labels stay hidden on closed rail */
+.left-panel.closed .nav-label { display: none !important; }
+
+/* Defensive: no overflow and consistent alignment */
+.left-panel.closed .panel-nav { gap: 20px !important; } /* spacing between large icons */
+.left-panel.closed { width: 82px !important; }          /* keep closed rail width */
+/* === Closed-rail: MEDIUM icon sizing (container 44px / graphic 36px) === */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 44px !important;       /* medium clickable area */
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 36px !important;       /* medium graphic size */
+  height: 36px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* spacing between the medium icons */
+.left-panel.closed .panel-nav {
+  gap: 18px !important;
+}
+
+/* keep closed rail width intact */
+.left-panel.closed { width: 82px !important; }
+
+/* subtle hover/focus feedback */
+.left-panel.closed .panel-nav-item:hover,
+.left-panel.closed .panel-nav-item:focus {
+  background: rgba(0,0,0,0.035) !important;
+  outline: none !important;
+}
+/* === Force all open-sidebar nav icons to the same visual size === */
+
+/* Ensure the icon wrapper is consistent for open-state items */
+.left-panel.open .panel-nav-item .icon-wrap {
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Force the SVG/image artwork inside to the same dimensions */
+.left-panel.open .panel-nav-item img,
+.left-panel.open .panel-nav-item svg {
+  width: 24px !important;     /* choose target graphic size */
+  height: 24px !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  transform: none !important; /* cancel any accidental transforms */
+}
+
+/* If a specific nav item (like .nav-toggle) still looks off, force it too */
+.left-panel.open .panel-nav-item.nav-toggle img,
+.left-panel.open .panel-nav-item.nav-toggle svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Small visual tweak: balance left padding for labels so icon+label spacing looks even */
+.left-panel.open .panel-nav-item .nav-label {
+  padding-left: 8px !important;
+}
+/* ----------------- Shift closed-rail icon stack higher (configurable) ----------------- */
+
+/* Positive value moves the stack down; negative moves it up.
+   Default below moves the stack up 12px relative to the header. */
+:root {
+  --closed-nav-top-adjust: -12px; /* change this to -20px / -8px / 0px to tune */
+}
+
+/* Anchor the closed nav to the aside (ensure it's absolute relative to the .left-panel) */
+.left-panel.closed .panel-nav {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + var(--closed-nav-top-adjust)) !important;
+  left: 24px !important;
+  width: 34px !important;
+  height: var(--closed-nav-container-height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--closed-nav-gap) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 940 !important;
+}
+
+/* keep icon sizing consistent after moving */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 44px !important;
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 36px !important;
+  height: 36px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+/* ---- Make closed-rail icons significantly higher ---- */
+:root {
+  /* bigger negative = move the stack higher (closer to header) */
+  --closed-nav-top-adjust: -40px; /* <- currently set strong upward shift */
+}
+
+/* Anchor closed nav to the aside using the new variable */
+.left-panel.closed .panel-nav {
+  position: absolute !important;
+  top: calc(var(--panel-header-h) + var(--closed-nav-top-adjust)) !important;
+  left: 24px !important;
+  width: 34px !important;
+  height: var(--closed-nav-container-height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--closed-nav-gap) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 940 !important;
+}
+
+/* keep icon sizing consistent after moving */
+.left-panel.closed .panel-nav-item,
+.left-panel.closed .panel-nav-item .icon-wrap {
+  width: 44px !important;
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.left-panel.closed .panel-nav-item img,
+.left-panel.closed .panel-nav-item svg {
+  width: 36px !important;
+  height: 36px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* ---------- Fix: ensure open sidebar pushes content on desktop + center title inside main-area ---------- */
+
+/* Desktop behavior: >= 1100px */
+@media (min-width: 1100px) {
+
+  /* Make sure the panel is fixed but does NOT overlay the main area when open:
+     CLOSED: main-area shifted by closed width; OPEN: main-area shifted by open width. */
+  .left-panel {
+    position: fixed !important;
+    left: 0 !important;
+    top: 114px !important;
+    height: calc(100vh - 114px) !important;
+    z-index: 950 !important;
+  }
+
+  /* Default main area margin (closed rail) */
+  .main-area {
+    margin-left: var(--left-panel-width-closed) !important;
+    transition: margin-left 240ms cubic-bezier(.2,.9,.2,1) !important;
+    position: relative !important;
+    z-index: 10 !important;
+    /* ensure main-area is a centering flex container so title centers properly */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+  }
+
+  /* When the panel is OPEN, push the content by the open width (do not let panel overlay) */
+  .left-panel.open ~ .main-area {
+    margin-left: var(--left-panel-width-open) !important;
+  }
+
+  /* Ensure overlay is NOT shown on desktop (overlay should only be for small screens) */
+  .panel-overlay { display: none !important; visibility: hidden !important; }
+
+  /* Important: reset any absolute positioning for the title so it is centered inside main-area */
+  .main-title {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 12 !important;
+    text-align: center !important;
+  }
+}
+
+/* Small screens still behave as overlay (unchanged):
+   - For widths <1100px the open panel overlays content and .panel-overlay is shown.
+   - Closed rail keeps content shifted (if you prefer different behavior on tablet we can tune). */
+@media (max-width: 1099px) {
+  .panel-overlay { display: block !important; }
+  .left-panel.open ~ .main-area { margin-left: 0 !important; } /* allow overlay */
+}
+
+/* FORCE: on desktop (>=1100px) the open sidebar must push the main area (no overlay) */
+@media (min-width: 1100px) {
+
+  /* Ensure the aside is fixed to the left and not transformed (so it doesn't create weird stacking)
+     and make sure it uses the correct width. */
+  .chatbox-page .left-panel,
+  .chatbox-page .left-panel.closed,
+  .chatbox-page .left-panel.open {
+    position: fixed !important;
+    left: 0 !important;
+    top: 114px !important;
+    height: calc(100vh - 114px) !important;
+    width: var(--left-panel-width-closed) !important;
+    transform: none !important;
+    will-change: auto !important;
+    z-index: 900 !important;
+  }
+
+  /* When open, ensure the panel has the open width (no transform) */
+  .chatbox-page .left-panel.open {
+    width: var(--left-panel-width-open) !important;
+    min-width: var(--left-panel-width-open) !important;
+    transform: none !important;
+  }
+
+  /* Crucial: force the main content to move right by the open width when the panel is open.
+     Use a very specific selector and !important so nothing else overrides it. */
+  .chatbox-page .left-panel.open ~ .main-area,
+  .chatbox-page .left-panel.open + .main-area {
+    margin-left: var(--left-panel-width-open) !important;
+    transition: margin-left 240ms cubic-bezier(.2,.9,.2,1) !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  /* Ensure closed rail still reserves closed width */
+  .chatbox-page .left-panel.closed ~ .main-area {
+    margin-left: var(--left-panel-width-closed) !important;
+  }
+
+  /* Hide overlay on desktop so it doesn't visually block the page */
+  .chatbox-page .panel-overlay { display: none !important; visibility: hidden !important; }
+
+  /* Defensive: if any ancestor had transform, ensure main-area stacking is simple */
+  .chatbox-page .main-area { transform: none !important; }
+
+  /* Defensive: cancel pointer events on the panel so content is clickable when pushed */
+  .chatbox-page .left-panel.open { pointer-events: auto !important; }
+}
+
+
+/* ---------- FORCE: desktop (>=1100px) sidebar OPEN pushes content (no overlay) ---------- */
+@media (min-width: 1100px) {
+
+  /* Ensure the left panel is fixed and uses the declared widths */
+  html body #root .chatbox-page .left-panel {
+    position: fixed !important;
+    left: 0 !important;
+    top: 114px !important;
+    height: calc(100vh - 114px) !important;
+    width: var(--left-panel-width-closed) !important;
+    transform: none !important;
+    z-index: 900 !important;
+  }
+
+  /* When open, make sure the panel has the correct width */
+  html body #root .chatbox-page .left-panel.open {
+    width: var(--left-panel-width-open) !important;
+    min-width: var(--left-panel-width-open) !important;
+    transform: none !important;
+  }
+
+  /* PRIMARY: force the main area to shift right when the panel is open.
+     Using both margin-left AND transform with high specificity and !important to avoid overrides. */
+  html body #root .chatbox-page .main-area {
+    /* default (closed) state: shift by closed width so content is not covered */
+    margin-left: var(--left-panel-width-closed) !important;
+    transform: translateX(0) !important;
+    transition: margin-left 240ms cubic-bezier(.2,.9,.2,1), transform 240ms cubic-bezier(.2,.9,.2,1) !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  /* When sidebar becomes open, push main-area by the open width */
+  html body #root .chatbox-page .left-panel.open ~ .main-area,
+  html body #root .chatbox-page .left-panel.open + .main-area {
+    margin-left: var(--left-panel-width-open) !important;
+    transform: translateX(0) !important; /* ensure no leftover transforms */
+  }
+
+  /* Extra defensive rule: if some code was using transform on main-area, force a translateX to visually move it */
+  html body #root .chatbox-page .left-panel.open ~ .main-area {
+    transform: translateX(calc(var(--left-panel-width-open))) !important;
+  }
+
+  /* Hide the overlay on desktop (overlay used only for small screens) */
+  html body #root .chatbox-page .panel-overlay { display: none !important; visibility: hidden !important; }
+
+  /* Ensure main-title is positioned inside main-area (not absolutely centered to viewport) */
+  html body #root .chatbox-page .main-area .main-title {
+    position: static !important;
+    transform: none !important;
+    top: auto !important; left: auto !important;
+  }
+}
+/* --------------- Force push behavior when sidebar-open is set --------------- */
+
+/* Defensive: cancel transforms on ancestors that can create stacking contexts */
+html, body, #root, .chatbox-page, .main-area {
+  transform: none !important;
+  -webkit-transform: none !important;
+  will-change: auto !important;
+}
+
+/* Desktop: when the root has .sidebar-open, push the main-area over by the open rail width */
+@media (min-width: 1100px) {
+  .chatbox-page.sidebar-open .left-panel {
+    position: fixed !important;
+    left: 0 !important;
+    top: 114px !important;
+    width: var(--left-panel-width-open) !important;
+    min-width: var(--left-panel-width-open) !important;
+    transform: none !important;
+    z-index: 900 !important;
+  }
+
+  /* Push content: high-specificity selector */
+  html body #root .chatbox-page.sidebar-open .main-area {
+    margin-left: var(--left-panel-width-open) !important;
+    transform: translateX(0) !important;
+    transition: margin-left 240ms cubic-bezier(.2,.9,.2,1) !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  /* Closed behavior (still reserves closed width) */
+  html body #root .chatbox-page .left-panel.closed ~ .main-area,
+  html body #root .chatbox-page .left-panel.closed + .main-area {
+    margin-left: var(--left-panel-width-closed) !important;
+  }
+
+  /* Hide overlay on large screens */
+  html body #root .chatbox-page .panel-overlay { display: none !important; visibility: hidden !important; }
+}
+
+/* On small screens (<1100px) we keep the overlay behavior (unchanged) */
+@media (max-width: 1099px) {
+  .chatbox-page.sidebar-open .main-area {
+    margin-left: 0 !important; /* overlay mode for mobile/tablet */
+  }
+}
+
+

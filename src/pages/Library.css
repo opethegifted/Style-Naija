@@ -1,0 +1,1263 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin:0; padding:0; }
+:root{
+  --rail-bg: #F2F0EF;
+  --page-bg: #f8f6f4;
+  --muted: #6b6b6b;
+  --accent: #000;
+}
+
+/* root */
+.lib-root {
+  height: 100vh;
+  width: 100%;
+  background: var(--page-bg);
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+/* rail base */
+.lib-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 82px;
+  height: 100vh;
+  background: var(--rail-bg);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  transition: width 220ms cubic-bezier(.2,.9,.3,1), padding 220ms;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+/* -------------------------
+   Header (your specs)
+   height:70, padding-top/bottom:20, padding-left:10, bg: #F2F0EF
+   ------------------------- */
+.lib-header {
+  position: fixed;
+  top:0;
+  height:70px;
+  background:#F2F0EF;
+  display:flex;
+  align-items:center;
+  padding-top:20px;
+  padding-bottom:20px;
+  padding-left:10px;
+  font-weight:600;
+  font-size:20px;
+  color:#000;
+  z-index:31; /* above rail icons */
+  transition:left 220ms cubic-bezier(.2,.9,.3,1), width 220ms;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+.lib-header-title { font-size:20px; }
+
+/* main area adjusts to sidebar */
+.lib-main {
+  margin-top:70px;
+  margin-left:82px;
+  padding:28px;
+  width:calc(100% - 82px);
+  box-sizing:border-box;
+  transition: margin-left 220ms cubic-bezier(.2,.9,.3,1), width 220ms;
+}
+.rail-open .lib-main { margin-left:272px; width:calc(100% - 272px); }
+
+/* -------------------------
+   COLLAPSED ICONS (UNDER HEADER)
+   - positioned inside rail but pushed down to sit under header
+   ------------------------- */
+.collapsed-icons {
+  padding-top: 70px;         /* start under header (70px) */
+  display:flex;
+  flex-direction:column;
+  gap:27px;                  /* spec gap */
+  align-items:center;
+  width:100%;
+}
+
+/* icon button (collapsed) */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn img { width: 30px; height: 30px; }
+
+/* -------------------------
+   OPEN RAIL
+   - icon area width:204 height:153 gap:27
+   - only Close Sidebar pill + two action rows
+   ------------------------- */
+.lib-rail.open { width: 272px; padding-bottom: 18px; }
+.rail-content {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+
+/* icon area container matching your specs exactly */
+.rail-icons-area {
+  padding-top: 20px;
+  padding-left: 16px;
+  padding-right: 16px;
+  width:204px;           /* spec */
+  height:153px;          /* spec */
+  display:flex;
+  flex-direction:column;
+  gap:27px;              /* spec gap */
+}
+
+/* close pill */
+.close-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.12);
+  cursor:pointer;
+  font-weight:500;
+  color:var(--accent);
+}
+.close-pill img { width:18px; height:18px; }
+
+/* block that contains New Style and Your Designs stacked */
+.icon-block {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* action rows for open rail (only New Style & Your Designs) */
+.action-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-weight:500;
+  color:#111;
+}
+.action-row img { width:22px; height:22px; }
+
+/* divider and recent inputs */
+.rail-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.04);
+  margin: 8px 12px;
+}
+.rail-recent {
+  flex:1;
+  padding: 4px 16px 28px 16px;
+  font-size: 14px;
+  color: #444;
+  overflow-y:auto;
+}
+.rail-recent h4 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #111;
+  font-size: 13px;
+}
+
+/* IMPORTANT: remove bullets */
+.rail-recent ul { list-style: none; margin:0; padding:0; }
+.recent-item {
+  padding: 8px 6px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s;
+}
+.recent-item:hover { background: rgba(0,0,0,0.03); color: #111; }
+
+/* gallery */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:16px;
+  padding-top:10px;
+}
+.gallery-item { border-radius:10px; overflow:hidden; background:#fff; box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+.gallery-item img { width:100%; height:260px; object-fit:cover; display:block; }
+
+/* floating input (bottom) */
+.lib-input {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 18px;
+  width:640px;
+  max-width:calc(100% - 40px);
+  background:#fff;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.08);
+  box-shadow:0 6px 20px rgba(20,20,20,0.06);
+  z-index:9999;
+}
+.lib-input input { flex:1; border:none; outline:none; background:transparent; font-size:14px; color:#222; }
+.lib-input input::placeholder { font-weight:500; color:#000; }
+.plus-btn, .icon-btn-small { background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+.plus-btn { font-size:20px; }
+.icon-btn-small img { width:18px; height:18px; }
+
+/* scrollbar tweak */
+.rail-recent::-webkit-scrollbar { width:8px; }
+.rail-recent::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.07); border-radius:8px; }
+
+/* responsive */
+@media (max-width:720px){
+  .lib-input { width: calc(100% - 40px); }
+  .gallery-item img { height:200px; }
+}
+
+/* icon area container matching your specs exactly (shifted down) */
+.rail-icons-area {
+  /* original specs */
+  width: 204px;
+  height: 153px;
+  gap: 27px;
+
+  /* push the icons further down inside the 153px tall area */
+  padding-left: 16px;
+  padding-right: 16px;
+
+  /* increase top padding to move the SVGs downward */
+  padding-top: 56px;   /* ← bumped from 20px to 56px to shift icons down */
+  padding-bottom: 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* keep stacked order; top offset provided by padding-top */
+  align-items: flex-start;
+}
+
+/* -------------------------
+   Icon area (kept shifted down)
+   width: 204px; height: 153px; gap: 27px
+   ------------------------- */
+.rail-icons-area {
+  width: 204px;
+  height: 153px;
+  gap: 27px;
+
+  padding-left: 16px;
+  padding-right: 16px;
+
+  /* keep previous downward offset */
+  padding-top: 56px;
+  padding-bottom: 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* Close pill: make text black (not green) */
+.close-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.12);
+  cursor: pointer;
+  font-weight: 500;
+  color: #000; /* <- black text */
+}
+.close-pill img { width: 18px; height: 18px; }
+
+/* -------------------------
+   Recent inputs box (shifted down)
+   width: 204px; height: 380px; gap: 17px
+   ------------------------- */
+.rail-recent {
+  /* Lock the recent list into the 204 x 380 box as requested */
+  width: 204px;        /* matches icon area width */
+  height: 380px;       /* requested height */
+  margin-left: 16px;   /* align with rail-icons-area padding */
+  margin-top: 18px;    /* small gap between icon area and recent box */
+
+  /* layout */
+  display: flex;
+  flex-direction: column;
+  gap: 17px;           /* requested gap between sections/items */
+  padding: 8px 0 16px 0;
+  font-size: 14px;
+  color: #444;
+  overflow-y: auto;
+}
+
+/* Recent heading and list */
+.rail-recent h4 {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: #111;
+  font-size: 13px;
+}
+
+/* remove bullets, apply vertical gap using gap on the parent */
+.rail-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px; /* items spaced with 17px gap */
+}
+
+/* individual recent items */
+.recent-item {
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.recent-item:hover { background: rgba(0,0,0,0.03); color: #111; }
+
+/* ensure scrollbar styling doesn't crowd the 204px width */
+.rail-recent::-webkit-scrollbar { width:8px; }
+.rail-recent::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.07); border-radius:8px; }
+
+
+/* make rail content a positioned container so children can be placed absolutely */
+.rail-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 18px;
+}
+
+/* Recent inputs: placed absolutely inside opened rail and shifted down */
+.rail-recent {
+  position: absolute;
+  left: 16px;               /* aligns with icon area padding */
+  top: 196px;               /* << primary control for vertical position — increase to move down further */
+  width: 204px;             /* requested width */
+  height: 380px;            /* requested height */
+  display: flex;
+  flex-direction: column;
+  gap: 17px;                /* requested gap */
+  padding: 8px 0 16px 0;
+  font-size: 14px;
+  color: #444;
+  overflow-y: auto;
+  background: transparent;  /* keep same rail background */
+  z-index: 10;
+}
+
+/* Recent heading and list */
+.rail-recent h4 {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: #111;
+  font-size: 13px;
+}
+
+/* remove bullets and apply gap */
+.rail-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* items */
+.recent-item {
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.recent-item:hover { background: rgba(0,0,0,0.03); color: #111; }
+
+/* scrollbar */
+.rail-recent::-webkit-scrollbar { width:8px; }
+.rail-recent::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.07); border-radius:8px; }
+
+/* hide absolute recent box when rail is collapsed */
+.lib-rail.collapsed .rail-recent { display: none; }
+
+
+/* Recent inputs: placed absolutely inside opened rail and pushed far down */
+.rail-recent {
+  position: absolute;
+  left: 16px;               /* aligns with icon area padding */
+  top: 420px;               /* << pushed way down — change this value to nudge up/down */
+  width: 204px;             /* requested width */
+  height: 380px;            /* requested height */
+  display: flex;
+  flex-direction: column;
+  gap: 17px;                /* requested gap */
+  padding: 8px 0 16px 0;
+  font-size: 14px;
+  color: #444;
+  overflow-y: auto;
+  background: transparent;
+  z-index: 10;
+}
+
+/* Recent heading and list */
+.rail-recent h4 {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: #111;
+  font-size: 13px;
+}
+
+/* remove bullets and apply gap */
+.rail-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* items */
+.recent-item {
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.recent-item:hover { background: rgba(0,0,0,0.03); color: #111; }
+
+/* scrollbar */
+.rail-recent::-webkit-scrollbar { width:8px; }
+.rail-recent::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.07); border-radius:8px; }
+
+/* hide absolute recent box when rail is collapsed */
+.lib-rail.collapsed .rail-recent { display: none; }
+
+.rail-recent {
+  position: absolute;
+  left: 16px;     
+  top: 300px;     /* raised up compared to 420px */
+  width: 204px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 8px 0 16px 0;
+  font-size: 14px;
+  color: #444;
+  overflow-y: auto;
+  background: transparent;
+  z-index: 10;
+}
+
+.rail-recent {
+  position: absolute;
+  left: 16px;
+  top: 300px;              /* adjust this up/down until it matches mockup */
+  width: 204px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 20px;         /* bigger font size per spec */
+  line-height: 100%;
+  letter-spacing: -0.5px;
+  color: #848484;          /* mockup grey */
+  overflow-y: auto;
+  background: transparent;
+  z-index: 10;
+}
+
+.rail-recent h4 {
+  margin-bottom: 12px;
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;             /* keep header stronger */
+}
+
+.recent-item {
+  height: 30px;            /* per spec */
+  display: flex;
+  align-items: center;     /* vertical align middle */
+}
+/* ---------- Recent inputs (strong specificity + !important) ---------- */
+/* container (absolute, placed inside opened rail) */
+.lib-rail.open .rail-recent {
+  position: absolute !important;
+  left: 16px !important;        /* aligns with icon area */
+  top: 300px !important;        /* adjust slightly if you want it higher/lower */
+  width: 204px !important;      /* fixed width per spec */
+  height: 380px !important;     /* fixed height per spec */
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 17px !important;         /* spacing between items/sections */
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 999 !important;
+  background: transparent !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* hide when collapsed */
+.lib-rail.collapsed .rail-recent { display: none !important; }
+
+/* heading inside recent inputs */
+.lib-rail.open .rail-recent h4 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  color: #111 !important;
+  margin: 0 0 8px 0 !important;
+  padding: 0 !important;
+}
+
+/* list layout (no bullets) */
+.lib-rail.open .rail-recent ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 17px !important;
+}
+
+/* each recent text item: exact text spec */
+.lib-rail.open .rail-recent .recent-item {
+  height: 30px !important;                       /* per spec */
+  min-height: 30px !important;
+  display: flex !important;
+  align-items: center !important;                /* vertical-align: middle */
+  font-family: 'Poppins', sans-serif !important;/* font-family */
+  font-weight: 400 !important;                   /* font-weight: 400 */
+  font-style: normal !important;                 /* regular */
+  font-size: 20px !important;                    /* font-size 20px */
+  line-height: 30px !important;                  /* 100% of 30px */
+  letter-spacing: -0.5px !important;             /* letter spacing */
+  color: #848484 !important;                     /* text grey per spec */
+  background: transparent !important;            /* no filled background (unless you want the grey box) */
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+/* hover state (keeps readable) */
+.lib-rail.open .rail-recent .recent-item:hover {
+  background: rgba(0,0,0,0.03) !important;
+  color: #111 !important;
+}
+
+/* Make the "Recent inputs" heading match mockup */
+.lib-rail.open .rail-recent h4 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;      /* bigger — change to 20px if you prefer */
+  line-height: 1 !important;
+  color: #111 !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+}
+
+/* Header title — add transition & allow shifting when rail opens */
+.lib-header .lib-header-title {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1);
+  transform: translateX(0);
+}
+
+/* When the rail is open, shift the title to the left */
+.rail-open .lib-header .lib-header-title {
+  /* adjust this value to control how far left the text moves */
+  /* positive value moves right; negative moves left */
+  --library-shift-open: -24px;
+  transform: translateX(var(--library-shift-open));
+}
+
+/* optional: slightly increase left padding when collapsed so the title
+   doesn't sit too close to the edge — tweak as needed */
+.rail-collapsed .lib-header .lib-header-title {
+  --library-shift-collapsed: 0px;
+  transform: translateX(var(--library-shift-collapsed));
+}
+
+/* -------- header-title precise shift to sit over closed sidebar -------- */
+/* keep these in sync with the JS constants CLOSED_WIDTH / OPEN_WIDTH */
+:root {
+  --closed-width: 82px;   /* collapsed rail width */
+  --open-width: 272px;    /* opened rail width */
+}
+
+/* make sure the title can be moved */
+.lib-header .lib-header-title {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1) !important;
+  transform: translateX(0) !important;
+}
+
+/* When rail opens, move the title left by the difference
+   (open - closed). This brings the title almost on top of the closed rail.
+   You can nudge the -12px if you want it slightly more/less overlapping. */
+.rail-open .lib-header .lib-header-title {
+  transform: translateX(calc(-1 * (var(--open-width) - var(--closed-width) - 12px))) !important;
+}
+
+/* If you want it *exactly* on top of the closed sidebar (no padding),
+   remove the "- 12px" above — but the small offset usually looks better. */
+
+/* also ensure header left/right transitions don't interfere */
+.lib-header {
+  will-change: left, width;
+}
+:root {
+  --closed-width: 82px;
+  --open-width: 272px;
+  --page-padding: 28px; /* change this to increase/decrease page gutters */
+}
+
+/* Main content: start directly beneath header, and immediately after the rail */
+.lib-main {
+  margin-top: 70px; /* header height */
+  margin-left: var(--closed-width); /* sit after collapsed rail */
+  padding: 0 calc(var(--page-padding)); /* no top padding so gallery starts right under header */
+  width: calc(100% - var(--closed-width));
+  box-sizing: border-box;
+  transition: margin-left 220ms cubic-bezier(.2,.9,.3,1), width 220ms;
+}
+
+/* when rail is open, shift main exactly after the open rail */
+.rail-open .lib-main {
+  margin-left: var(--open-width);
+  width: calc(100% - var(--open-width));
+}
+
+/* Gallery: start immediately at top of main (directly under header) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;      /* remove any top margin */
+  padding: 0;     /* remove top padding */
+  width: 100%;
+  box-sizing: border-box;
+  /* optional: if you want a small gutter above the first row, add `padding-top: 8px;` */
+}
+
+/* If any other rule is forcing extra spacing, this will help override it */
+.lib-main > .gallery { margin-top: 0 !important; padding-top: 0 !important; }
+:root {
+  --closed-width: 82px;
+  --open-width: 272px;
+}
+
+/* Main content sits directly after the rail (no left gutter) */
+.lib-main {
+  margin-top: 70px; /* header height */
+  margin-left: var(--closed-width); /* sits after collapsed rail */
+  padding-left: 0;    /* <- remove left gutter so content starts at rail edge */
+  padding-right: 0;   /* keep symmetrical, or change if you want right gutter */
+  width: calc(100% - var(--closed-width));
+  box-sizing: border-box;
+  transition: margin-left 220ms cubic-bezier(.2,.9,.3,1), width 220ms;
+}
+
+/* When rail is open, main shifts exactly to the rail edge */
+.rail-open .lib-main {
+  margin-left: var(--open-width);
+  width: calc(100% - var(--open-width));
+}
+
+/* Gallery starts at the very top-left of the main area (no extra offset) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;      /* ensure no padding pushes it in from the left */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* In case any other rule re-introduces padding on the gallery */
+.lib-main > .gallery { margin-left: 0 !important; padding-left: 0 !important; }
+
+/* -------------------------
+   Floating input (textbox) — visual overhaul to match mockup
+   - strong black border
+   - circular left plus button
+   - larger bolder svg icons on the right
+   ------------------------- */
+.lib-input {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;                   /* slightly tighter gap */
+  padding: 12px 14px;
+  width: 640px;
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 999px;
+  border: 2px solid #000;      /* ← strong black border */
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  z-index: 9999;
+}
+
+/* Input itself */
+.lib-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;             /* bigger input text */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  color: #111;
+  padding: 6px 8px;
+}
+.lib-input input::placeholder {
+  color: rgba(0,0,0,0.48);
+  font-weight: 500;
+}
+
+/* Left circular plus button */
+.plus-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;             /* black fill */
+  color: #fff;                  /* white plus */
+  font-size: 24px;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.plus-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
+.plus-btn:active { transform: translateY(0) scale(.99); }
+
+/* Right-side small icon buttons (make the svgs large & bold) */
+.icon-btn-small {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 140ms ease;
+}
+
+/* Make the SVG visuals larger and visually "bolder" */
+.icon-btn-small img {
+  width: 24px;                  /* increased from 18 -> 24 */
+  height: 24px;
+  display: block;
+  transform: scale(1.05);       /* slightly larger */
+  /* drop-shadow to give a thicker/bolder visual edge for raster/SVGs */
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,0.45));
+}
+
+/* hover / active states for icons */
+.icon-btn-small:hover { transform: translateY(-2px); }
+.icon-btn-small:active { transform: translateY(0); }
+
+/* If you want the icons to appear even bolder (stroke-like), you can
+   optionally add this — uncomment if desired:
+.icon-btn-small img { filter: drop-shadow(0 2px 0 rgba(0,0,0,0.5)) drop-shadow(0 -1px 0 rgba(0,0,0,0.25)); }
+*/
+
+/* make sure the plus button does not collapse on small screens */
+@media (max-width: 720px) {
+  .lib-input { width: calc(100% - 36px); padding: 10px; gap: 8px; }
+  .plus-btn { width: 40px; height: 40px; font-size: 22px; }
+  .icon-btn-small { width: 42px; height: 42px; }
+  .icon-btn-small img { width: 20px; height: 20px; }
+}
+/* PLUS BUTTON: outlined circle with a black plus (normal, not filled) */
+.plus-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;      /* not filled */
+  color: #000;                  /* black plus icon/text */
+  font-size: 24px;
+  line-height: 1;
+  border: 2px solid #000;       /* black ring */
+  cursor: pointer;
+  box-shadow: none;             /* keep it flat like mockup */
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.plus-btn:hover {
+  transform: translateY(-2px);
+}
+.plus-btn:active {
+  transform: translateY(0);
+}
+
+/* INPUT: make typed text bold and slightly larger */
+.lib-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;            /* bold typed text */
+  color: #111;
+  padding: 6px 8px;
+}
+
+/* PLACEHOLDER: bold and visible */
+.lib-input input::placeholder {
+  color: rgba(0,0,0,0.6);
+  font-weight: 700;            /* bold placeholder text */
+  opacity: 1;                  /* ensure visibility across browsers */
+}
+
+/* If your browser needs vendor prefixes for placeholder style */
+.lib-input input::-webkit-input-placeholder { font-weight:700; opacity:1; }
+.lib-input input:-ms-input-placeholder { font-weight:700; opacity:1; }
+.lib-input input::-ms-input-placeholder { font-weight:700; opacity:1; }
+.lib-input input::-moz-placeholder { font-weight:700; opacity:1; }
+
+/* keep plus-btn accessible: if you need an aria-label in JSX:
+   <button type="button" className="plus-btn" aria-label="Add">＋</button>
+*/
+
+/* ---------- PLUS: no oval, just a plain black plus ---------- */
+.plus-btn {
+  background: transparent !important;   /* no fill */
+  border: none !important;              /* no ring */
+  box-shadow: none !important;
+  padding: 0 8px !important;            /* still an easy click target, but no visible oval */
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #000 !important;               /* black plus */
+  font-size: 24px !important;           /* size of the plus */
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+/* keep a slightly larger clickable area without visual oval by using padding on the button's container */
+/* if you want it perfectly inline with the input text, reduce padding above */
+
+/* ---------- INPUT TEXT STYLING (exact specs you gave) ---------- */
+.lib-input input {
+  flex: 1 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;             /* Medium */
+  font-style: normal !important;           /* Regular/Medium */
+  font-size: 20px !important;              /* 20px */
+  line-height: 20px !important;            /* 100% of 20px */
+  letter-spacing: -0.5px !important;       /* -0.5px */
+  text-align: center !important;           /* centered text */
+  vertical-align: middle !important;
+  color: #111 !important;
+
+  padding: 6px 8px !important;             /* keeps input comfortable */
+  height: 44px !important;                 /* ensures vertical center in input area */
+  box-sizing: border-box !important;
+}
+
+/* placeholder should match weight/size/alignment */
+.lib-input input::placeholder {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+  line-height: 20px !important;
+  letter-spacing: -0.5px !important;
+  text-align: center !important;
+  color: rgba(0,0,0,0.6) !important;
+  opacity: 1 !important;
+}
+
+/* vendor-prefixed placeholders for compatibility */
+.lib-input input::-webkit-input-placeholder { font-weight:500 !important; font-size:20px !important; }
+.lib-input input:-ms-input-placeholder { font-weight:500 !important; font-size:20px !important; }
+.lib-input input::-ms-input-placeholder { font-weight:500 !important; font-size:20px !important; }
+.lib-input input::-moz-placeholder { font-weight:500 !important; font-size:20px !important; opacity:1 !important; }
+
+/* PLUS: plain plus character, no ring / no oval */
+.plus-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;   /* no fill */
+  color: #000;               /* black plus */
+  font-size: 24px;
+  line-height: 1;
+  border: none;              /* remove the black ring */
+  cursor: pointer;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* keep subtle hover movement if you want */
+.plus-btn:hover { transform: translateY(-2px); }
+.plus-btn:active { transform: translateY(0); }
+
+/* INPUT: typed text bold and black */
+.lib-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;    /* bold */
+  color: #000;         /* black typed text */
+  padding: 6px 8px;
+}
+
+/* PLACEHOLDER: bold and black */
+.lib-input input::placeholder {
+  color: #000;         /* black placeholder */
+  font-weight: 700;    /* bold placeholder */
+  opacity: 0.7;        /* slight dim so it reads like a placeholder */
+}
+
+/* vendor-prefixed placeholders */
+.lib-input input::-webkit-input-placeholder { color:#000; font-weight:700; opacity:0.7; }
+.lib-input input:-ms-input-placeholder { color:#000; font-weight:700; opacity:0.7; }
+.lib-input input::-ms-input-placeholder { color:#000; font-weight:700; opacity:0.7; }
+.lib-input input::-moz-placeholder { color:#000; font-weight:700; opacity:0.7; }
+
+/* Floating input container: left-aligned row */
+.lib-input {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  width: 640px;
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 999px;
+  border: 2px solid #000;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  z-index: 9999;
+}
+
+/* Plain plus (no ring) sitting at start */
+.plus-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #000;
+  font-size: 24px;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Input takes remaining space and text is left-aligned */
+.lib-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #000;
+  padding: 6px 8px;
+  text-align: left;         /* IMPORTANT: force left alignment */
+  align-self: center;
+  min-width: 0;             /* allow flex child to shrink properly */
+}
+
+/* Placeholder left & bold */
+.lib-input input::placeholder {
+  color: #000;
+  font-weight: 700;
+  opacity: 0.7;
+  text-align: left;         /* ensure placeholder is left too */
+}
+
+/* vendor-prefixed placeholders */
+.lib-input input::-webkit-input-placeholder { color:#000; font-weight:700; opacity:0.7; text-align:left; }
+.lib-input input:-ms-input-placeholder { color:#000; font-weight:700; opacity:0.7; text-align:left; }
+.lib-input input::-ms-input-placeholder { color:#000; font-weight:700; opacity:0.7; text-align:left; }
+.lib-input input::-moz-placeholder { color:#000; font-weight:700; opacity:0.7; text-align:left; }
+
+/* ensure right-side icons remain large & bold */
+.icon-btn-small {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px;
+}
+.icon-btn-small img { width: 24px; height: 24px; display:block; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.45)); }
+
+/* FORCE left-aligned textbox layout (overrides other rules) */
+.lib-input {
+  position: fixed !important;
+  bottom: 22px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: flex-start !important; /* ensure children start at left */
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  width: 640px !important;
+  max-width: calc(100% - 40px) !important;
+  background: #fff !important;
+  border-radius: 999px !important;
+  border: 2px solid #000 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08) !important;
+  z-index: 9999 !important;
+}
+
+/* Plain plus at the far left */
+.lib-input .plus-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  color: #000 !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Input MUST take remaining space and be left aligned */
+.lib-input input {
+  flex: 1 1 auto !important;       /* allow to grow/shrink */
+  min-width: 0 !important;         /* critical to prevent overflow centering */
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 16px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  color: #000 !important;
+  padding: 6px 8px !important;
+  text-align: left !important;    /* force left alignment */
+  align-self: center !important;
+}
+
+/* Placeholder forced left & bold */
+.lib-input input::placeholder { color: #000 !important; font-weight:700 !important; opacity:0.7 !important; text-align:left !important; }
+.lib-input input::-webkit-input-placeholder { color:#000 !important; font-weight:700 !important; opacity:0.7 !important; text-align:left !important; }
+.lib-input input:-ms-input-placeholder { color:#000 !important; font-weight:700 !important; opacity:0.7 !important; text-align:left !important; }
+.lib-input input::-ms-input-placeholder { color:#000 !important; font-weight:700 !important; opacity:0.7 !important; text-align:left !important; }
+.lib-input input::-moz-placeholder { color:#000 !important; font-weight:700 !important; opacity:0.7 !important; text-align:left !important; }
+
+/* Right-side icons keep size and don't affect input alignment */
+.icon-btn-small {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  margin: 0 !important;
+}
+.icon-btn-small img { width: 24px !important; height: 24px !important; display:block !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.45)) !important; }
+
+/* ========== Floating input: avoid overlapping the sidebar ========== */
+
+/* Default (collapsed rail or no special state) keeps existing behavior */
+.lib-input {
+  /* keep your existing rules, but ensure these defaults exist */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 640px;
+  max-width: calc(100% - 40px);
+  z-index: 9999;
+}
+
+/* When rail is OPEN, center the input inside the remaining content area
+   (viewport minus sidebar width). This prevents overlap with the rail. */
+.lib-root.rail-open .lib-input {
+  /* center point = sidebar width + half the remaining width:
+     left = calc(sidebar + (100% - sidebar)/2) -> simplified: (100% + sidebar)/2
+     we use a pair of rules so width also fits the remaining area on smaller viewports */
+  left: calc((100% + 272px) / 2);
+  transform: translateX(-50%);
+
+  /* ensure the textbox fits inside the content area (leave 40px total horizontal padding) */
+  width: calc(100% - 272px - 40px);
+  max-width: calc(100% - 272px - 40px);
+}
+
+/* Responsive fallbacks for smaller screens */
+/* If viewport is narrow, make the textbox full-width inside the content area */
+@media (max-width: 900px) {
+  /* base: full width minus small margins */
+  .lib-input {
+    width: calc(100% - 40px);
+    max-width: calc(100% - 40px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* when rail is open on small screens: make textbox fit remaining area */
+  .lib-root.rail-open .lib-input {
+    left: calc((100% + 272px) / 2);
+    transform: translateX(-50%);
+    width: calc(100% - 272px - 32px); /* slightly less padding on small screens */
+    max-width: calc(100% - 272px - 32px);
+  }
+}
+
+/* Extra small screens: stack the input to take almost full width if needed */
+@media (max-width: 480px) {
+  .lib-input {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+  .lib-root.rail-open .lib-input {
+    width: calc(100% - 272px - 16px);
+    max-width: calc(100% - 272px - 16px);
+    left: calc((100% + 272px) / 2);
+    transform: translateX(-50%);
+  }
+}
+/* ===== Floating input: reliable non-overlap fix ===== */
+
+/* control rail width via CSS variable so layout is deterministic */
+.lib-root { --rail-width: 82px; }
+.lib-root.rail-open { --rail-width: 272px; }
+
+/* Base input: center inside the content area (viewport minus rail) */
+.lib-input {
+  position: fixed !important;
+  bottom: 22px !important;
+
+  /* center point is rail + half of remaining viewport width:
+     left = rail + 50% of viewport -> translateX(-50%) pulls it to center of content area */
+  left: calc(var(--rail-width) + 50%) !important;
+  transform: translateX(-50%) !important;
+
+  /* width fits inside the remaining content area with comfortable horizontal padding */
+  width: calc(100% - var(--rail-width) - 40px) !important;
+  max-width: 640px !important; /* don't grow beyond original design on wide screens */
+
+  padding: 10px 14px !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
+}
+
+/* If the computed width would be too narrow on smaller viewports, use a fallback:
+   pin the input inside the content area (left edge at rail + small margin, right edge at viewport - margin) */
+@media (max-width: 1000px) {
+  .lib-input {
+    left: calc(var(--rail-width) + 16px) !important;
+    right: 16px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+/* Extra-small: provide extra breathing room */
+@media (max-width: 480px) {
+  .lib-input {
+    left: calc(var(--rail-width) + 12px) !important;
+    right: 12px !important;
+    bottom: 14px !important;
+    width: auto !important;
+  }
+}
+
+/* ensure icons inside the input don't overflow */
+.lib-input .icon-btn-small img,
+.lib-input .plus-btn {
+  box-sizing: border-box;
+}
